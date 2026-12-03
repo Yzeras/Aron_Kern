@@ -680,6 +680,19 @@
 .story-buy{display:block;text-align:center;padding:.8rem 1rem;border:1px solid var(--chip);border-radius:4px;color:var(--chip);font-family:var(--mono);font-size:.75rem;text-decoration:none;transition:background .2s;}
 .story-buy:hover,.story-buy:focus-visible{background:rgba(255,255,255,.09);outline-offset:3px;}
 .story-release{display:block;text-align:center;padding:.82rem 1rem;border:1px dashed color-mix(in srgb,var(--chip) 70%, #ffffff 18%);border-radius:4px;color:#efe7ff;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.04);}
+
+.home-stories{grid-column:1/-1;padding:1.6rem 0 1rem;min-width:0;}
+.home-stories h2{font-family:var(--sans);font-size:clamp(1.4rem,3vw,2rem);margin:0 0 .45rem;color:var(--ink);}
+.home-stories p{font-family:var(--serif);color:var(--muted);margin:0 0 1.4rem;line-height:1.5;}
+.home-story-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;}
+.home-story{display:flex;flex-direction:column;gap:.45rem;min-width:0;color:var(--ink);text-decoration:none;padding:.55rem;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.025);transition:transform .2s,border-color .2s,box-shadow .2s;}
+.home-story:hover,.home-story:focus-visible{transform:translateY(-3px);border-color:var(--chip);box-shadow:0 10px 24px -16px var(--chip);outline-offset:3px;}
+.home-story img{display:block;width:100%;aspect-ratio:2/3;object-fit:contain;background:#0b0b14;border-radius:3px;}
+.home-story-name{font-family:var(--sans);font-weight:700;font-size:.88rem;color:var(--chip);overflow-wrap:anywhere;}
+.home-story-title{font-family:var(--serif);font-size:.82rem;color:var(--ink);line-height:1.35;overflow-wrap:anywhere;}
+.story-purchase[id]{scroll-margin-top:180px;}
+@media(max-width:900px){.home-story-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(max-width:560px){.home-story-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.home-story{padding:.65rem;}}
 </style>
 </head>
 <body>
@@ -732,6 +745,8 @@
 <span class="tile-go">Zum Buch ›</span>
 </span>
 </button>
+<section class="home-stories" aria-labelledby="home-stories-title"><h2 id="home-stories-title">Kurzgeschichten</h2><p>Entdecke die Vorgeschichten von RISEA. Wähle ein Cover für Informationen, Leseprobe und Kaufmöglichkeiten.</p><div class="home-story-grid"><a class="home-story" style="--chip:#a855f7" href="#geschichte-der-erste" aria-label="Der Erste – Der Erste, Informationen und Kauflinks"><img src="assets/bild-9377bdfc8783eb1c.webp" alt="Cover: Der Erste" loading="lazy" decoding="async"><span class="home-story-name">Der Erste</span><span class="home-story-title">Hybride Form</span></a><a class="home-story" style="--chip:#e8c14a" href="#geschichte-rond-ery" aria-label="Rond &amp; Ery – Widerstand, Informationen und Kauflinks"><img src="assets/bild-b3edf18e9d5d8e64.webp" alt="Cover: Widerstand" loading="lazy" decoding="async"><span class="home-story-name">Rond &amp; Ery</span><span class="home-story-title">Widerstand</span></a><a class="home-story" style="--chip:#4f9dff" href="#geschichte-lyssa" aria-label="Lyssa – Zwei, die zusammengehören, Informationen und Kauflinks"><img src="assets/bild-9144a3e8c4ec480b.webp" alt="Cover: Zwei, die zusammengehören" loading="lazy" decoding="async"><span class="home-story-name">Lyssa</span><span class="home-story-title">Zwei, die zusammengehören</span></a><a class="home-story" style="--chip:#e8c14a" href="#geschichte-yuno-tiron" aria-label="Yuno &amp; Tiron – Das Gegengewicht, Informationen und Kauflinks"><img src="assets/bild-38375af982cc42f5.webp" alt="Cover: Das Gegengewicht" loading="lazy" decoding="async"><span class="home-story-name">Yuno &amp; Tiron</span><span class="home-story-title">Das Gegengewicht</span></a><a class="home-story" style="--chip:#a855f7" href="#geschichte-sasha" aria-label="Sasha – Die Anomalie, Informationen und Kauflinks"><img src="assets/bild-e7ff56d6ce0de143.webp" alt="Cover: Die Anomalie" loading="lazy" decoding="async"><span class="home-story-name">Sasha</span><span class="home-story-title">Die Anomalie</span></a><a class="home-story" style="--chip:#34d27f" href="#geschichte-paxe" aria-label="Paxe – Mehr als Stärke, Informationen und Kauflinks"><img src="assets/bild-7da752f6902afae8.webp" alt="Cover: Mehr als Stärke" loading="lazy" decoding="async"><span class="home-story-name">Paxe</span><span class="home-story-title">Mehr als Stärke</span></a><a class="home-story" style="--chip:#4f9dff" href="#geschichte-welzo" aria-label="Welzo – Die Wiederkehr, Informationen und Kauflinks"><img src="assets/bild-cd20137053b0e3a7.webp" alt="Cover: Die Wiederkehr" loading="lazy" decoding="async"><span class="home-story-name">Welzo</span><span class="home-story-title">Die Wiederkehr</span></a></div></section>
+
 <button class="tile reveal" data-view="geschichten">
 <span class="tile-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M14 4l6 6-11 11H3v-6L14 4Z"></path><path d="M12 6l6 6"></path></svg></span>
 <span class="tile-kicker">7 Vorgeschichten</span>
@@ -1138,7 +1153,7 @@
       einer Figur erzählt, jede für sich lesbar, alle zusammen das Fundament von Band 1.</p>
 </div>
 <div class="stories">
-<div class="story-purchase" style="--chip:#a855f7"><button class="story story-has-cover reveal" data-title="Der Erste" style="--chip:#a855f7">
+<div class="story-purchase" id="geschichte-der-erste" style="--chip:#a855f7"><button class="story story-has-cover reveal" data-title="Der Erste" style="--chip:#a855f7">
 <span class="story-cover"><img alt="Cover: Der Erste" decoding="async" loading="lazy" src="assets/bild-9377bdfc8783eb1c.webp"/><span class="aihint">✦ KI</span></span>
 <div class="story-kicker">GEIST</div>
 <div class="story-title">Der Erste</div>
@@ -1147,7 +1162,7 @@
 </button>
 
 <a class="story-buy" href="https://www.amazon.de/dp/B0HSWLXYN1?th=1" rel="noopener noreferrer" target="_blank">E-Book &amp; Taschenbuch bei Amazon ›</a></div>
-<div class="story-purchase" style="--chip:#e8c14a"><button class="story story-has-cover reveal" data-title="Widerstand" style="--chip:#e8c14a">
+<div class="story-purchase" id="geschichte-rond-ery" style="--chip:#e8c14a"><button class="story story-has-cover reveal" data-title="Widerstand" style="--chip:#e8c14a">
 <span class="story-cover"><img alt="Cover: Widerstand" decoding="async" loading="lazy" src="assets/bild-b3edf18e9d5d8e64.webp"/><span class="aihint">✦ KI</span></span>
 <div class="story-kicker">TALENT · Rond &amp; Ery</div>
 <div class="story-title">Widerstand</div>
@@ -1155,7 +1170,7 @@
 <span class="story-read">❯ Leseprobe lesen</span>
 </button>
 <a class="story-buy" href="https://www.amazon.de/dp/B0HT95Z4W6?th=1" rel="noopener noreferrer" target="_blank">E-Book &amp; Taschenbuch bei Amazon ›</a></div>
-<div class="story-purchase" style="--chip:#4f9dff"><button class="story story-has-cover reveal" data-title="Zwei, die zusammengehören" style="--chip:#4f9dff">
+<div class="story-purchase" id="geschichte-lyssa" style="--chip:#4f9dff"><button class="story story-has-cover reveal" data-title="Zwei, die zusammengehören" style="--chip:#4f9dff">
 <span class="story-cover"><img alt="Cover: Zwei, die zusammengehören" decoding="async" loading="lazy" src="assets/bild-9144a3e8c4ec480b.webp"/><span class="aihint">✦ KI</span></span>
 <div class="story-kicker">WISSEN · Lyssa</div>
 <div class="story-title">Zwei, die zusammengehören</div>
@@ -1163,7 +1178,7 @@
 <span class="story-read">❯ Leseprobe lesen</span>
 </button>
 <a class="story-buy" href="https://www.amazon.de/dp/B0HT93K15B?th=1" rel="noopener noreferrer" target="_blank">E-Book &amp; Taschenbuch bei Amazon ›</a></div>
-<div class="story-purchase" style="--chip:#e8c14a"><button class="story story-has-cover reveal" data-title="Das Gegengewicht" style="--chip:#e8c14a">
+<div class="story-purchase" id="geschichte-yuno-tiron" style="--chip:#e8c14a"><button class="story story-has-cover reveal" data-title="Das Gegengewicht" style="--chip:#e8c14a">
 <span class="story-cover"><img alt="Cover: Das Gegengewicht" decoding="async" loading="lazy" src="assets/bild-38375af982cc42f5.webp"/><span class="aihint">✦ KI</span></span>
 <div class="story-kicker">TALENT &amp; KÖRPER · Tiron &amp; Yuno</div>
 <div class="story-title">Das Gegengewicht</div>
@@ -1171,7 +1186,7 @@
 <span class="story-read">❯ Leseprobe lesen</span>
 </button>
 <span class="story-release">Ab 07.12. erhältlich.</span></div>
-<div class="story-purchase" style="--chip:#a855f7"><button class="story story-has-cover reveal" data-title="Die Anomalie" style="--chip:#a855f7">
+<div class="story-purchase" id="geschichte-sasha" style="--chip:#a855f7"><button class="story story-has-cover reveal" data-title="Die Anomalie" style="--chip:#a855f7">
 <span class="story-cover"><img alt="Cover: Die Anomalie" decoding="async" loading="lazy" src="assets/bild-e7ff56d6ce0de143.webp"/><span class="aihint">✦ KI</span></span>
 <div class="story-kicker">GEIST · Sasha</div>
 <div class="story-title">Die Anomalie</div>
@@ -1179,7 +1194,7 @@
 <span class="story-read">❯ Leseprobe lesen</span>
 </button>
 <a class="story-buy" href="https://amzn.eu/d/0gPtqlfq" rel="noopener noreferrer" target="_blank">E-Book &amp; Taschenbuch bei Amazon ›</a></div>
-<div class="story-purchase" style="--chip:#34d27f"><button class="story story-has-cover reveal" data-title="Mehr als Stärke" style="--chip:#34d27f">
+<div class="story-purchase" id="geschichte-paxe" style="--chip:#34d27f"><button class="story story-has-cover reveal" data-title="Mehr als Stärke" style="--chip:#34d27f">
 <span class="story-cover"><img alt="Cover: Mehr als Stärke" decoding="async" loading="lazy" src="assets/bild-7da752f6902afae8.webp"/><span class="aihint">✦ KI</span></span>
 <div class="story-kicker">KÖRPER · Paxe</div>
 <div class="story-title">Mehr als Stärke</div>
@@ -1187,7 +1202,7 @@
 <span class="story-read">❯ Leseprobe lesen</span>
 </button>
 <span class="story-release">Ab 07.12. erhältlich.</span></div>
-<div class="story-purchase" style="--chip:#4f9dff"><button class="story story-has-cover reveal" data-title="Die Wiederkehr" style="--chip:#4f9dff">
+<div class="story-purchase" id="geschichte-welzo" style="--chip:#4f9dff"><button class="story story-has-cover reveal" data-title="Die Wiederkehr" style="--chip:#4f9dff">
 <span class="story-cover"><img alt="Cover: Die Wiederkehr" decoding="async" loading="lazy" src="assets/bild-cd20137053b0e3a7.webp"/><span class="aihint">✦ KI</span></span>
 <div class="story-kicker">WISSEN · Welzo</div>
 <div class="story-title">Die Wiederkehr</div>
@@ -1409,7 +1424,8 @@
   }
   function routeView(){
     const k=(location.hash||'').replace('#','').toLowerCase();
-    if(VIEWS.indexOf(k)>=0){ setView(k); window.scrollTo(0,0); }
+    if(k.startsWith('geschichte-') && document.getElementById(k)){ setView('geschichten'); requestAnimationFrame(()=>document.getElementById(k).scrollIntoView({block:'start'})); }
+    else if(VIEWS.indexOf(k)>=0){ setView(k); window.scrollTo(0,0); }
     else if(!document.body.getAttribute('data-view')){ setView('start'); }
   }
   document.querySelectorAll('button[data-view],a[data-view]').forEach(el=>{
