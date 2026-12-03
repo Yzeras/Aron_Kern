@@ -585,7 +585,7 @@
   }
 
   /* ================= GALERIE ================= */
-  .tiles{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));}
   section.gal-block{padding:2rem 0 4rem;}
   .gtabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem;}
   .gtab{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--mono);font-size:.66rem;
@@ -706,7 +706,7 @@
 <div class="topnav-in wrap">
 <button class="navlink" data-view="start">Start</button>
 <button class="navlink" data-view="buch">Buch</button>
-<button class="navlink" data-view="geschichten">Kurzgeschichten</button>
+
 <button class="navlink" data-view="charaktere">Charaktere</button>
 <button class="navlink" data-view="galerie">Galerie</button>
 <button class="navlink info-open" data-info="impressum">Impressum</button>
@@ -751,13 +751,7 @@
 </button>
 <section class="home-stories" aria-labelledby="home-stories-title"><h2 id="home-stories-title">Kurzgeschichten</h2><p>Entdecke die Vorgeschichten von RISEA. Wähle ein Cover für Informationen, Leseprobe und Kaufmöglichkeiten.</p><div class="home-story-grid"><a class="home-story" style="--chip:#a855f7" href="#geschichte-der-erste" aria-label="Der Erste – Der Erste, Informationen und Kauflinks"><img src="assets/bild-9377bdfc8783eb1c.webp" alt="Cover: Der Erste" loading="lazy" decoding="async"><span class="home-story-name">Der Erste</span><span class="home-story-title">Hybride Form</span></a><a class="home-story" style="--chip:#e8c14a" href="#geschichte-rond-ery" aria-label="Rond &amp; Ery – Widerstand, Informationen und Kauflinks"><img src="assets/bild-b3edf18e9d5d8e64.webp" alt="Cover: Widerstand" loading="lazy" decoding="async"><span class="home-story-name">Rond &amp; Ery</span><span class="home-story-title">Widerstand</span></a><a class="home-story" style="--chip:#4f9dff" href="#geschichte-lyssa" aria-label="Lyssa – Zwei, die zusammengehören, Informationen und Kauflinks"><img src="assets/bild-9144a3e8c4ec480b.webp" alt="Cover: Zwei, die zusammengehören" loading="lazy" decoding="async"><span class="home-story-name">Lyssa</span><span class="home-story-title">Zwei, die zusammengehören</span></a><a class="home-story" style="--chip:#e8c14a" href="#geschichte-yuno-tiron" aria-label="Yuno &amp; Tiron – Das Gegengewicht, Informationen und Kauflinks"><img src="assets/bild-38375af982cc42f5.webp" alt="Cover: Das Gegengewicht" loading="lazy" decoding="async"><span class="home-story-name">Yuno &amp; Tiron</span><span class="home-story-title">Das Gegengewicht</span></a><a class="home-story" style="--chip:#a855f7" href="#geschichte-sasha" aria-label="Sasha – Die Anomalie, Informationen und Kauflinks"><img src="assets/bild-e7ff56d6ce0de143.webp" alt="Cover: Die Anomalie" loading="lazy" decoding="async"><span class="home-story-name">Sasha</span><span class="home-story-title">Die Anomalie</span></a><a class="home-story" style="--chip:#34d27f" href="#geschichte-paxe" aria-label="Paxe – Mehr als Stärke, Informationen und Kauflinks"><img src="assets/bild-7da752f6902afae8.webp" alt="Cover: Mehr als Stärke" loading="lazy" decoding="async"><span class="home-story-name">Paxe</span><span class="home-story-title">Mehr als Stärke</span></a><a class="home-story" style="--chip:#4f9dff" href="#geschichte-welzo" aria-label="Welzo – Die Wiederkehr, Informationen und Kauflinks"><img src="assets/bild-cd20137053b0e3a7.webp" alt="Cover: Die Wiederkehr" loading="lazy" decoding="async"><span class="home-story-name">Welzo</span><span class="home-story-title">Die Wiederkehr</span></a></div></section>
 
-<button class="tile reveal" data-view="geschichten">
-<span class="tile-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M14 4l6 6-11 11H3v-6L14 4Z"></path><path d="M12 6l6 6"></path></svg></span>
-<span class="tile-kicker">7 Vorgeschichten</span>
-<span class="tile-title">Kurzgeschichten</span>
-<span class="tile-text">Leseproben aus der Welt vor Band 1.</span>
-<span class="tile-go">Zu den Geschichten ›</span>
-</button>
+
 <button class="tile reveal" data-view="charaktere">
 <span class="tile-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><circle cx="17" cy="9" r="2.6"></circle><path d="M16.5 14.6c2.6.2 4.4 1.9 5 5.4"></path></svg></span>
 <span class="tile-kicker">Personenakten</span>
@@ -796,7 +790,7 @@
 <button class="subbtn subbtn-hot" data-jump="buch-kaufen">Kaufen</button>
 <button class="subbtn" data-view="galerie">Galerie ›</button>
 <button class="subbtn" data-view="charaktere">Charaktere ›</button>
-<button class="subbtn" data-view="geschichten">Kurzgeschichten ›</button>
+
 </div>
 </div>
 </header>
@@ -1138,25 +1132,8 @@
 </div>
 </section>
 </div><!-- /view-charaktere -->
-<!-- ================= ANSICHT: KURZGESCHICHTEN ================= -->
-<div class="view" id="view-geschichten">
-<header class="pagehead">
-<div class="wrap">
-<button class="backlink" data-view="start">← Zur Startseite</button>
-<div class="terminal">▮ Cylio-Datensystem // Archiv</div>
-<h1>Kurzgeschichten</h1>
-<p>Vorgeschichten aus der Welt vor Band 1 — jede aus dem Inneren einer Figur erzählt.
-      Eine Geschichte antippen für die Leseprobe.</p>
-</div>
-</header>
-<section class="block" id="vorgeschichten">
-<div class="wrap">
-<div class="sammelband reveal">
-<h3>Vorgeschichten</h3>
-<p>Alle Kurzgeschichten aus der Welt von Risea in einem Band — jede aus dem Inneren
-      einer Figur erzählt, jede für sich lesbar, alle zusammen das Fundament von Band 1.</p>
-</div>
-<div class="stories">
+<!-- Daten für die sieben Kurzgeschichten-Detailansichten -->
+<div id="story-detail-data" hidden>
 <div class="story-purchase" id="geschichte-der-erste" style="--chip:#a855f7"><button class="story story-has-cover reveal" data-title="Der Erste" style="--chip:#a855f7">
 <span class="story-cover"><img alt="Cover: Der Erste" decoding="async" loading="lazy" src="assets/bild-9377bdfc8783eb1c.webp"/><span class="aihint">✦ KI</span></span>
 <div class="story-kicker">GEIST</div>
@@ -1164,7 +1141,6 @@
 <p class="story-note">Wie alles begann — lange vor Risea.</p>
 <span class="story-read">❯ Leseprobe lesen</span>
 </button>
-
 <a class="story-buy" href="https://www.amazon.de/dp/B0HSWLXYN1?th=1" rel="noopener noreferrer" target="_blank">E-Book &amp; Taschenbuch bei Amazon ›</a></div>
 <div class="story-purchase" id="geschichte-rond-ery" style="--chip:#e8c14a"><button class="story story-has-cover reveal" data-title="Widerstand" style="--chip:#e8c14a">
 <span class="story-cover"><img alt="Cover: Widerstand" decoding="async" loading="lazy" src="assets/bild-b3edf18e9d5d8e64.webp"/><span class="aihint">✦ KI</span></span>
@@ -1213,12 +1189,8 @@
 <p class="story-note">Was von der Zeit vor den Cylio blieb.</p>
 <span class="story-read">❯ Leseprobe lesen</span>
 </button>
-
 <a class="story-buy" href="https://www.amazon.de/dp/B0HSZYQVHX?th=1" rel="noopener noreferrer" target="_blank">E-Book &amp; Taschenbuch bei Amazon ›</a></div>
 </div>
-</div>
-</section>
-</div><!-- /view-geschichten -->
 <footer>
 <p class="footer-links">
 <button class="flink info-open" data-info="bio">Über mich</button>
@@ -1343,7 +1315,7 @@
     clb.classList.remove('open','gmode');document.body.style.overflow='';
     document.getElementById('clbClose').textContent='✕ Schließen';
     if(storyReturn){const el=storyReturn;storyReturn=null;if(el.isConnected) el.focus({preventScroll:true});}
-    if(location.hash.startsWith('#geschichte-')) history.replaceState(null,'',location.pathname+location.search+(document.body.dataset.view==='geschichten'?'#geschichten':'#start'));
+    if(location.hash.startsWith('#geschichte-')) history.replaceState(null,'',location.pathname+location.search+'#start');
   }
   function openStory(card,trigger){
     if(!card) return;
@@ -1361,7 +1333,6 @@
     page.scrollTop=0;document.getElementById('clbClose').focus({preventScroll:true});
   }
   document.querySelectorAll('.home-story').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();openStory(document.getElementById(el.hash.slice(1)),el);}));
-  document.querySelectorAll('.story').forEach(el=>el.addEventListener('click',()=>openStory(el.closest('.story-purchase'),el)));
   document.querySelectorAll('.cover:not(.story)').forEach(el=>el.addEventListener('click',()=>{const ci=el.querySelector('img');openClb(el.dataset.cover||(ci?ci.src:''),el.dataset.title);}));
   document.getElementById('clbClose').addEventListener('click',closeClb);
   clb.addEventListener('click',e=>{if(e.target===clb)closeClb();});
@@ -1441,7 +1412,7 @@
   });
 
   // ---- Ansichten ----
-  const VIEWS=['start','buch','geschichten','charaktere','galerie'];
+  const VIEWS=['start','buch','charaktere','galerie'];
   function setView(name){
     if(VIEWS.indexOf(name)<0) name='start';
     document.body.setAttribute('data-view',name);
@@ -1452,6 +1423,7 @@
   function routeView(){
     const k=(location.hash||'').replace('#','').toLowerCase();
     if(k.startsWith('geschichte-') && document.getElementById(k)){ setView('start'); openStory(document.getElementById(k),document.querySelector('.home-story[href="#'+k+'"]')); }
+    else if(k==='geschichten'){setView('start'); history.replaceState(null,'',location.pathname+location.search+'#start'); document.querySelector('.home-stories').scrollIntoView({block:'start'});}
     else if(VIEWS.indexOf(k)>=0){ setView(k); window.scrollTo(0,0); }
     else if(!document.body.getAttribute('data-view')){ setView('start'); }
   }
