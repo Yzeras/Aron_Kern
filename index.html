@@ -693,6 +693,10 @@
 .story-purchase[id]{scroll-margin-top:180px;}
 @media(max-width:900px){.home-story-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
 @media(max-width:560px){.home-story-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.home-story{padding:.65rem;}}
+
+.story-detail-actions{display:flex;flex-direction:column;gap:.65rem;margin:1rem 0 1.5rem;}
+.story-detail-note{font-family:var(--serif);color:var(--ink);line-height:1.55;margin:.6rem 0;}
+.story-detail-back{cursor:pointer;background:transparent;color:var(--chip,var(--violet));border:1px solid currentColor;border-radius:4px;padding:.75rem 1rem;font-family:var(--mono);font-size:.75rem;text-align:center;}
 </style>
 </head>
 <body>
@@ -1334,8 +1338,31 @@
     clbInner.scrollTop=0;
     const pg=clbInner.querySelector('.clb-page'); if(pg) pg.scrollTop=0;
   }
-  function closeClb(){clb.classList.remove('open','gmode');document.body.style.overflow='';}
-  document.querySelectorAll('.cover,.story').forEach(el=>el.addEventListener('click',()=>{const ci=el.querySelector('.story-cover img');openClb(el.dataset.cover||(ci?ci.src:''),el.dataset.title);}));
+  let storyReturn=null;
+  function closeClb(){
+    clb.classList.remove('open','gmode');document.body.style.overflow='';
+    document.getElementById('clbClose').textContent='✕ Schließen';
+    if(storyReturn){const el=storyReturn;storyReturn=null;if(el.isConnected) el.focus({preventScroll:true});}
+    if(location.hash.startsWith('#geschichte-')) history.replaceState(null,'',location.pathname+location.search+(document.body.dataset.view==='geschichten'?'#geschichten':'#start'));
+  }
+  function openStory(card,trigger){
+    if(!card) return;
+    const el=card.querySelector('.story'), img=el.querySelector('.story-cover img');
+    openClb(img?img.src:'',el.dataset.title);
+    const page=clbInner.querySelector('.clb-page'); if(!page) return;
+    storyReturn=trigger||null;
+    document.getElementById('clbClose').textContent='← Zurück';
+    const eye=page.querySelector('.clb-eyebrow'); eye.textContent=el.querySelector('.story-kicker').textContent;
+    const info=document.createElement('p');info.className='story-detail-note';info.textContent=el.querySelector('.story-note').textContent;
+    const actions=document.createElement('div');actions.className='story-detail-actions';
+    card.querySelectorAll('.story-buy,.story-release').forEach(a=>actions.append(a.cloneNode(true)));
+    const back=document.createElement('button');back.type='button';back.className='story-detail-back';back.textContent='← Zurück';back.addEventListener('click',closeClb);actions.append(back);
+    const sub=page.querySelector('.clb-sub');sub.before(info,actions);sub.textContent='Leseprobe · '+sub.textContent;
+    page.scrollTop=0;document.getElementById('clbClose').focus({preventScroll:true});
+  }
+  document.querySelectorAll('.home-story').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();openStory(document.getElementById(el.hash.slice(1)),el);}));
+  document.querySelectorAll('.story').forEach(el=>el.addEventListener('click',()=>openStory(el.closest('.story-purchase'),el)));
+  document.querySelectorAll('.cover:not(.story)').forEach(el=>el.addEventListener('click',()=>{const ci=el.querySelector('img');openClb(el.dataset.cover||(ci?ci.src:''),el.dataset.title);}));
   document.getElementById('clbClose').addEventListener('click',closeClb);
   clb.addEventListener('click',e=>{if(e.target===clb)closeClb();});
 
@@ -1424,7 +1451,7 @@
   }
   function routeView(){
     const k=(location.hash||'').replace('#','').toLowerCase();
-    if(k.startsWith('geschichte-') && document.getElementById(k)){ setView('geschichten'); requestAnimationFrame(()=>document.getElementById(k).scrollIntoView({block:'start'})); }
+    if(k.startsWith('geschichte-') && document.getElementById(k)){ setView('start'); openStory(document.getElementById(k),document.querySelector('.home-story[href="#'+k+'"]')); }
     else if(VIEWS.indexOf(k)>=0){ setView(k); window.scrollTo(0,0); }
     else if(!document.body.getAttribute('data-view')){ setView('start'); }
   }
