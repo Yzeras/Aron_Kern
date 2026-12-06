@@ -678,6 +678,7 @@
 .story-purchase{display:flex;flex-direction:column;gap:.65rem;min-width:0;}
 .story-purchase>.story{flex:1;width:100%;}
 .story-buy{display:block;text-align:center;padding:.8rem 1rem;border:1px solid var(--chip);border-radius:4px;color:var(--chip);font-family:var(--mono);font-size:.75rem;text-decoration:none;transition:background .2s;}
+.story-isbn{display:block;text-align:center;font-family:var(--mono);font-size:.72rem;margin:.5rem 0;}
 .story-buy:hover,.story-buy:focus-visible{background:rgba(255,255,255,.09);outline-offset:3px;}
 .story-release{display:block;text-align:center;padding:.82rem 1rem;border:1px dashed color-mix(in srgb,var(--chip) 70%, #ffffff 18%);border-radius:4px;color:#efe7ff;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.04);}
 
@@ -1149,7 +1150,7 @@
 <p class="story-note">Zwei, die aus Hoffnung logen.</p>
 <span class="story-read">❯ Leseprobe lesen</span>
 </button>
-<a class="story-buy" href="https://www.amazon.de/dp/B0HT95Z4W6?th=1" rel="noopener noreferrer" target="_blank">E-Book &amp; Taschenbuch bei Amazon ›</a></div>
+<a class="story-buy" href="https://www.amazon.de/dp/B0HT95Z4W6" rel="noopener noreferrer" target="_blank">E-Book &amp; Taschenbuch bei Amazon ›</a><span class="story-isbn">ISBN: 9798145350753</span></div>
 <div class="story-purchase" id="geschichte-lyssa" style="--chip:#4f9dff"><button class="story story-has-cover reveal" data-title="Zwei, die zusammengehören" style="--chip:#4f9dff">
 <span class="story-cover"><img alt="Cover: Zwei, die zusammengehören" decoding="async" loading="lazy" src="assets/bild-9144a3e8c4ec480b.webp"/><span class="aihint">✦ KI</span></span>
 <div class="story-kicker">WISSEN · Lyssa</div>
@@ -1157,7 +1158,7 @@
 <p class="story-note">Bevor sie zu laut zu fragen begann.</p>
 <span class="story-read">❯ Leseprobe lesen</span>
 </button>
-<a class="story-buy" href="https://www.amazon.de/dp/B0HT93K15B?th=1" rel="noopener noreferrer" target="_blank">E-Book &amp; Taschenbuch bei Amazon ›</a></div>
+<a class="story-buy" href="https://www.amazon.de/dp/B0HT93K15B" rel="noopener noreferrer" target="_blank">E-Book &amp; Taschenbuch bei Amazon ›</a><span class="story-isbn">ISBN: 9798146256528</span></div>
 <div class="story-purchase" id="geschichte-yuno-tiron" style="--chip:#e8c14a"><button class="story story-has-cover reveal" data-title="Das Gegengewicht" style="--chip:#e8c14a">
 <span class="story-cover"><img alt="Cover: Das Gegengewicht" decoding="async" loading="lazy" src="assets/bild-38375af982cc42f5.webp"/><span class="aihint">✦ KI</span></span>
 <div class="story-kicker">TALENT &amp; KÖRPER · Tiron &amp; Yuno</div>
@@ -1173,7 +1174,7 @@
 <p class="story-note">Die Erste ihrer Art.</p>
 <span class="story-read">❯ Leseprobe lesen</span>
 </button>
-<a class="story-buy" href="https://amzn.eu/d/0gPtqlfq" rel="noopener noreferrer" target="_blank">E-Book &amp; Taschenbuch bei Amazon ›</a></div>
+<a class="story-buy" href="https://www.amazon.de/dp/B0HV28YJCR" rel="noopener noreferrer" target="_blank">Taschenbuch bei Amazon ›</a><a class="story-buy" href="https://amzn.eu/d/0gPtqlfq" rel="noopener noreferrer" target="_blank">E-Book bei Amazon ›</a><span class="story-isbn">ISBN: 9798147171905</span></div>
 <div class="story-purchase" id="geschichte-paxe" style="--chip:#34d27f"><button class="story story-has-cover reveal" data-title="Mehr als Stärke" style="--chip:#34d27f">
 <span class="story-cover"><img alt="Cover: Mehr als Stärke" decoding="async" loading="lazy" src="assets/bild-7da752f6902afae8.webp"/><span class="aihint">✦ KI</span></span>
 <div class="story-kicker">KÖRPER · Paxe</div>
@@ -1327,7 +1328,7 @@
     const eye=page.querySelector('.clb-eyebrow'); eye.textContent=el.querySelector('.story-kicker').textContent;
     const info=document.createElement('p');info.className='story-detail-note';info.textContent=el.querySelector('.story-note').textContent;
     const actions=document.createElement('div');actions.className='story-detail-actions';
-    card.querySelectorAll('.story-buy,.story-release').forEach(a=>actions.append(a.cloneNode(true)));
+    card.querySelectorAll('.story-buy,.story-release,.story-isbn').forEach(a=>actions.append(a.cloneNode(true)));
     const back=document.createElement('button');back.type='button';back.className='story-detail-back';back.textContent='← Zurück';back.addEventListener('click',closeClb);actions.append(back);
     const sub=page.querySelector('.clb-sub');sub.before(info,actions);sub.textContent='Leseprobe · '+sub.textContent;
     page.scrollTop=0;document.getElementById('clbClose').focus({preventScroll:true});
